@@ -1,0 +1,74 @@
+@import "@fontsource-variable/bricolage-grotesque/index.css";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 251 249 252;
+  --surface: 255 255 255;
+  --ink: 26 19 37;
+  --muted: 108 98 124;
+  --line: 230 223 238;
+  --berry: 214 51 108;
+  --plum: 91 42 155;
+  --mist: 243 238 247;
+  --shadow: 40 20 70;
+  color-scheme: light;
+}
+.dark {
+  --paper: 18 13 26;
+  --surface: 29 22 40;
+  --ink: 244 240 250;
+  --muted: 160 150 176;
+  --line: 52 42 68;
+  --berry: 240 98 146;
+  --plum: 167 139 250;
+  --mist: 36 28 50;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+.font-brand { font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
+.font-brand.italic { font-variation-settings: "opsz" 36, "SOFT" 100, "WONK" 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 15% -8%, rgb(var(--berry) / .12), transparent 70%),
+    radial-gradient(50rem 26rem at 95% 0%, rgb(var(--plum) / .12), transparent 70%);
+}
+:focus-visible { outline: 2px solid rgb(var(--berry)); outline-offset: 3px; border-radius: 12px; }
+::selection { background: rgb(var(--berry) / .25); }
+
+.brand-gradient {
+  background: linear-gradient(120deg, rgb(var(--berry)), rgb(var(--plum)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.skeleton {
+  background: linear-gradient(90deg, rgb(var(--mist)) 25%, rgb(var(--line)) 50%, rgb(var(--mist)) 75%);
+  background-size: 200% 100%;
+}
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .chev { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
